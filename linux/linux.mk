@@ -38,6 +38,7 @@ LIBIMOBILEDEV  ?= libimobiledevice-1.0
 define ADD_Lib =
 	INCLUDES += $(shell pkg-config --cflags-only-I  $(1))
 	LDD_LIBS += $(shell pkg-config --libs-only-l  $(1))
+	PKG_DEPS += $(1)
 endef
 
 ifeq "$(ALLOW_STATIC)" "yes"
@@ -71,3 +72,10 @@ INCLUDES += -I$(FFMPEG_INCLUDES)
 
 LDD_LIBS += -lobs
 LDD_FLAG += -shared
+
+# Fail the build if any pkg-config dependency is missing
+.PHONY: check_deps
+check_deps:
+	$(if $(PKG_DEPS),pkg-config --print-errors --exists $(PKG_DEPS))
+
+$(LIB_DLL): | check_deps
