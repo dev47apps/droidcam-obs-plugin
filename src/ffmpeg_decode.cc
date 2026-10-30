@@ -39,7 +39,6 @@ extern "C" {
 enum AVHWDeviceType hw_device_list[] = {
 	#ifdef _WIN32
 	AV_HWDEVICE_TYPE_D3D11VA,
-	AV_HWDEVICE_TYPE_CUDA,
 	AV_HWDEVICE_TYPE_DXVA2,
 	#endif
 
@@ -48,7 +47,6 @@ enum AVHWDeviceType hw_device_list[] = {
 	#endif
 
 	#ifdef __linux__
-	AV_HWDEVICE_TYPE_CUDA,
 	AV_HWDEVICE_TYPE_VAAPI, AV_HWDEVICE_TYPE_VDPAU,
 	#endif
 
