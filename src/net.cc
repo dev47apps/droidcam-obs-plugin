@@ -34,6 +34,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 # include <unistd.h>
 #endif
 
+int set_nodelay(socket_t sock, int nodelay) {
+    int flag = nodelay ? 1 : 0;
+    return setsockopt(sock, IPPROTO_TCP, TCP_NODELAY,
+        (const char *)&flag, sizeof(flag));
+}
+
 bool set_nonblock(socket_t sock, int nonblock) {
 #ifdef _WIN32
     u_long nb = nonblock;
@@ -268,7 +274,8 @@ net_connect(const char* host, const char* bindIP, uint16_t port) {
     do {
         socket_t sock = net_connect(addr, bind_saddr, port);
         if (sock != INVALID_SOCKET) {
-            set_recv_timeout(sock, 5);
+            if (0 != set_nodelay(sock, 1)) elog("set_nodelay failed");
+            if (0 != set_recv_timeout(sock, 5)) elog("set_recv_timeout failed");
             return sock;
         }
     } while ((addr = addr->ai_next) != NULL);
@@ -314,9 +321,9 @@ net_send(socket_t sock, const void *buf, size_t len) {
 ssize_t
 net_send_all(socket_t sock, const void *buf, size_t len) {
     ssize_t w = 0;
-    char *ptr = (char*) buf;
+    const char *ptr = (const char *)buf;
     while (len > 0) {
-        w = send(sock, ptr, len, 0);
+        w = net_send(sock, ptr, len);
         if (w <= 0) {
             return -1;
         }
