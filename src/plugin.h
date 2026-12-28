@@ -2,8 +2,6 @@
 #pragma once
 #include <obs-module.h>
 
-#define PLUGIN_VERSION_STR "251"
-
 #define xlog(log_level, format, ...) \
         blog(log_level, "[DroidCamOBS] " format, ##__VA_ARGS__)
 
@@ -24,5 +22,8 @@ void droidcam_signal(obs_source_t* source, const char* signal);
 #else
 #define droidcam_signal(source, signal) /* */
 #endif
+
+extern const char* PluginVer;
+extern const char* PluginName;
 
 void get_os_name_version(char *, size_t);

@@ -43,6 +43,8 @@ AddDevice* addDevUI = NULL;
 #include "source.h"
 #include "plugin_properties.h"
 
+const char *PluginVer  = "252";
+const char *PluginName = "DroidCam";
 const char* bindIP = NULL;
 char os_name_version[64];
 struct obs_source_info droidcam_obs_info;
@@ -66,11 +68,7 @@ void droidcam_signal(obs_source_t* source, const char* signal) {
 
 static const char *plugin_getname(void *data) {
     UNUSED_PARAMETER(data);
-    #if DROIDCAM_OVERRIDE
-    return "DroidCam";
-    #else
-    return obs_module_text("DroidCamOBS");
-    #endif
+    return PluginName;
 }
 
 #if ENABLE_GUI
@@ -94,12 +92,8 @@ static inline void swap_bindIP() {
 OBS_DECLARE_MODULE()
 OBS_MODULE_AUTHOR("Dev47Apps")
 OBS_MODULE_USE_DEFAULT_LOCALE("droidcam-obs", "en-US")
-MODULE_EXPORT const char *obs_module_description(void) {
-    return "Use your phone as a camera source with the DroidCam app.";
-}
-
 MODULE_EXPORT const char *obs_module_name(void) {
-    return "DroidCam";
+    return PluginName;
 }
 
 bool obs_module_load(void) {
@@ -163,7 +157,7 @@ bool obs_module_load(void) {
     addDevUI = new AddDevice(main_window);
     obs_frontend_pop_ui_translation();
 
-    QAction *tools_menu_action = (QAction*)obs_frontend_add_tools_menu_qaction("DroidCam");
+    QAction *tools_menu_action = (QAction*)obs_frontend_add_tools_menu_qaction(PluginName);
     tools_menu_action->connect(tools_menu_action, &QAction::triggered, [] () {
         addDevUI->ShowHideDevicePicker(1);
     });
@@ -171,7 +165,7 @@ bool obs_module_load(void) {
 
     get_os_name_version(os_name_version, sizeof(os_name_version));
     blog(LOG_INFO, "[droidcam-obs] module loaded release %s (%s)",
-        PLUGIN_VERSION_STR, os_name_version);
+        PluginVer, os_name_version);
     return true;
 }
 

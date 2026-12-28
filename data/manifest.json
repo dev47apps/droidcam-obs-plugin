@@ -1,0 +1,9 @@
+{
+    "name": "droidcam-obs",
+    "display_name": "DroidCam",
+    "description": "Use your phone as a camera source with the DroidCam app.",
+    "authors": ["Dev47Apps"],
+    "version": "2.5.2",
+    "has_banner": false,
+    "has_icon": false
+}

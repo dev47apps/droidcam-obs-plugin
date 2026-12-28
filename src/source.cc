@@ -429,7 +429,7 @@ static void *video_thread(void *data) {
                 #if DROIDCAM_OVERRIDE
                 ""/*obs_version_str*/, client_version_str, 0/*use_hdr*/,
                 #else
-                obs_version_str, PLUGIN_VERSION_STR,
+                obs_version_str, PluginVer,
                 (plugin->use_hdr && plugin->video_format == FORMAT_HEVC),
                 #endif
                 5912/*NONCE*/);
@@ -849,7 +849,7 @@ static void settings_migration(obs_data_t *settings, droidcam_obs_source *plugin
 }
 
 void *source_create(obs_data_t *settings, obs_source_t *source) {
-    ilog("Source: \"%s\" - " PLUGIN_VERSION_STR, obs_source_get_name(source));
+    ilog("Source created: %s (%s)", obs_source_get_name(source), PluginVer);
     droidcam_obs_source *plugin = new droidcam_obs_source();
     settings_migration(settings, plugin);
 
