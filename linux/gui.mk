@@ -23,9 +23,17 @@ $(eval $(call ADD_Lib,Qt5Svg))
 $(eval $(call ADD_Lib,Qt5Widgets))
 else
 
+ifeq "$(QT_INCLUDES)" ""
 $(eval $(call ADD_Lib,Qt6Gui))
 $(eval $(call ADD_Lib,Qt6Svg))
 $(eval $(call ADD_Lib,Qt6SvgWidgets))
 $(eval $(call ADD_Lib,Qt6Widgets))
+else
+INCLUDES += -I$(QT_INCLUDES)
+INCLUDES += -I$(QT_INCLUDES)/QtGui
+INCLUDES += -I$(QT_INCLUDES)/QtSvg
+INCLUDES += -I$(QT_INCLUDES)/QtSvgWidgets
+INCLUDES += -I$(QT_INCLUDES)/QtWidgets
+endif
 endif
 

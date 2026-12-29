@@ -3,6 +3,7 @@ set -e
 OK=0
 DIRS="
 $HOME/.config/obs-studio
+$HOME/.local/share/obs-studio
 $HOME/snap/obs-studio/current/.config/obs-studio
 $HOME/.var/app/com.obsproject.Studio/config/obs-studio
 "

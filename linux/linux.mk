@@ -1,26 +1,38 @@
-# Variables with ?= can be overridden
+# Copyright (C) 2022 DEV47APPS, github.com/dev47apps
+#
+#
+# The build can be configured with env variables while invoking `make`.
+# Variables with ?= are configurable:
+#
 # Example: `LIBUSBMUXD=libusbmuxd-2.0  make`
 # Example: `ALLOW_STATIC=yes  make`
+#
+#
 
 ALLOW_STATIC ?= no    # Allow static linking some deps
 ENABLE_GUI   ?= no    # Enable Gui components (links with Qt)
+
 
 # libimobiledevice for static linking
 IMOBILEDEV_DIR ?= /opt/libimobiledevice
 IMOBILEDEV_LIB ?= $(IMOBILEDEV_DIR)/lib
 
+
 # libjpeg-turbo for static linking
 JPEG_DIR ?= /opt/libjpeg-turbo
 JPEG_LIB ?= $(JPEG_DIR)/lib$(shell getconf LONG_BIT)
 
+
 # other overrides
+QT_INCLUDES     ?=
 LIBOBS_INCLUDES ?= /usr/include/obs
 FFMPEG_INCLUDES ?= /usr/include/ffmpeg
 
-# dynamic linking library names
+
+# library names for dynamic linking
 LIBTURBOJPEG   ?= libturbojpeg
-LIBUSBMUXD     ?= libusbmuxd
-LIBIMOBILEDEV  ?= libimobiledevice
+LIBUSBMUXD     ?= libusbmuxd-2.0
+LIBIMOBILEDEV  ?= libimobiledevice-1.0
 
 #
 define ADD_Lib =
