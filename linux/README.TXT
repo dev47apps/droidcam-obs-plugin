@@ -1,4 +1,4 @@
-DroidCam OBS Linux Plugin
+DroidCam OBS Linux Plugin  (Requires OBS 33 and above)
 
 i. Installation
 
